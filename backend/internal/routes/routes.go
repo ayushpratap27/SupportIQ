@@ -80,6 +80,7 @@ func SetupRouter(db *gorm.DB, cfg *config.Config, serverCtx context.Context) *gi
 		// Public — health check
 		healthHandler := handlers.NewHealthHandler()
 		api.GET("/health", healthHandler.Check)
+		api.HEAD("/health", healthHandler.Check)
 
 		// Public — Slack inbound events (no JWT; verified via Slack signing secret)
 		slackHandler := handlers.NewSlackHandler(db, cfg.JWTAccessSecret)
